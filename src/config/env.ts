@@ -4,6 +4,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(3000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   JWT_SECRET: z.string().min(10).default('rahasia_jwt_takluk_panam_2026_super_aman_minimal_32_karakter'),
+  ADMIN_ACCESS_CODE: z.string().min(6).default('takluk-admin-2026'),
   DATABASE_URL: z.string().default('postgresql://postgres:postgres@localhost:5432/takluk_db'),
 
   // Email OTP Service (Resend - Free Tier)

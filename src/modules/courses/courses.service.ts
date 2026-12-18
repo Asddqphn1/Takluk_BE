@@ -165,7 +165,7 @@ export class CourseService {
       if (!isSubscribed) {
         throw new CourseError(
           'PAYMENT_REQUIRED',
-          'Materi ini khusus untuk pelanggan Takluk. Yuk, langganan sekarang cuma Rp25.000/bulan!',
+          'Materi ini khusus untuk pelanggan Takluk. Yuk, langganan sekarang cuma Rp20.000/bulan!',
           402
         );
       }

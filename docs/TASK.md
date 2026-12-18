@@ -101,7 +101,7 @@ Seluruh komponen pada bagian ini telah diimplementasikan secara penuh (*producti
 ### 8. Modul Pembayaran & Langganan QRIS (`src/modules/payments/`)
 - [x] **`POST /api/payments/qris`:**
   - Validasi kuota dan masa aktif voucher di tabel `vouchers`.
-  - Kalkulasi nominal akhir dari harga dasar Rp25.000 dalam tipe data `INTEGER`.
+  - Kalkulasi nominal akhir dari harga dasar Rp20.000 dalam tipe data `INTEGER`.
   - Pembuatan invoice unik (`INV-TKL-YYYYMMDD-XXXXX`) batas waktu 15 menit.
   - Integrasi Midtrans Dynamic QRIS / EMVCo string.
 - [x] **`POST /api/payments/webhook`:**

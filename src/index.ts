@@ -9,7 +9,7 @@ import { progressRoutes } from './modules/progress';
 import { archiveRoutes } from './modules/archives';
 import { paymentRoutes } from './modules/payments';
 import { profileRouter as profileRoutes } from './modules/profile';
-import { adminRoutes } from './modules/admin';
+import { adminRoutes, adminInsightsRoutes } from './modules/admin';
 import { hubRoutes } from './modules/hub';
 import { docsRoutes, openapiSpec } from './docs';
 
@@ -58,6 +58,7 @@ app.route('/api/archives', archiveRoutes);
 app.route('/api/payments', paymentRoutes);
 app.route('/api/profile', profileRoutes);
 app.route('/api/admin', adminRoutes);
+app.route('/api/admin', adminInsightsRoutes);
 app.route('/api/hub', hubRoutes);
 
 // 6. 404 Handler

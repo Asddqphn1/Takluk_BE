@@ -28,7 +28,7 @@ Selain pilar digital melalui aplikasi mobile, ekosistem ini terintegrasi dengan 
 
 ### 2.1 Tujuan Bisnis (Business Goals)
 
-- **Akuisisi Pengguna (Online):** Mencapai **350 pelanggan aktif bulanan** (Rp49.000/bulan) dengan potensi omzet online $\approx \text{Rp17.150.000/bulan}$.
+- **Akuisisi Pengguna (Online):** Mencapai **350 pelanggan aktif bulanan** (Rp20.000/bulan) dengan potensi omzet online $\approx \text{Rp7.000.000/bulan}$.
 
 - **Monetisasi Offline Hub:** Mencapai target pendapatan offline $\approx \text{Rp19.500.000/bulan}$ melalui _Crash Course Ujian_ (4 batch/bulan), _Bootcamp Olah Data_ (2 batch/bulan), dan tiket harian _Quiet Study Space_.
 
@@ -96,7 +96,7 @@ Selain pilar digital melalui aplikasi mobile, ekosistem ini terintegrasi dengan 
    - Menyimpan video atau bedah soal penting untuk ditonton ulang saat H-1 ujian.
 
 7. **Sistem Pembayaran & Langganan (Monetization):**
-   - Paket langganan tunggal Rp49.000/bulan dengan fitur input kode Voucher/Promo (contoh: `PANAM10`, `UINSUSKA`).
+   - Paket langganan tunggal Rp20.000/bulan dengan fitur input kode Voucher/Promo (contoh: `PANAM10`, `UINSUSKA`).
 
    - Integrasi pembayaran instan via **QRIS** (dilengkapi penghitung waktu mundur/timer pembayaran dan verifikasi status otomatis).
 
@@ -124,7 +124,7 @@ Selain pilar digital melalui aplikasi mobile, ekosistem ini terintegrasi dengan 
 
 ### 5.2 Alur Berlangganan (Maksimal 3 Langkah)
 
-1. **Langkah 1:** Dari Beranda atau saat mengklik video terkunci, user menekan kartu/tombol **"Langganan Rp49.000/bln"**.
+1. **Langkah 1:** Dari Beranda atau saat mengklik video terkunci, user menekan kartu/tombol **"Langganan Rp20.000/bln"**.
 
 2. **Langkah 2:** Tampil _Bottom Sheet / Halaman Ringkasan Pembayaran_ $\rightarrow$ User (opsional) memasukkan kode voucher diskon $\rightarrow$ Menekan tombol **"Bayar dengan QRIS"**.
 
@@ -262,7 +262,7 @@ Mengacu pada alokasi anggaran R&D Tim IT selama **2 Bulan (MVP)**, berikut adala
 
 - Fitur Latihan Soal pilihan ganda di menu Arsip.
 
-- Sistem Langganan Rp49.000/bulan dengan fitur Kode Voucher dan pembayaran otomatis via **QRIS**.
+- Sistem Langganan Rp20.000/bulan dengan fitur Kode Voucher dan pembayaran otomatis via **QRIS**.
 
 - Sistem Kode Referral dasar & Manajemen Perangkat Aktif di menu Profil.
 

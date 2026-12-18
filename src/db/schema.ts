@@ -227,7 +227,7 @@ export const transactions = pgTable('transactions', {
   voucherCode: varchar('voucher_code', { length: 30 }).references(() => vouchers.code, {
     onDelete: 'restrict',
   }),
-  baseAmount: integer('base_amount').default(25000).notNull(),
+  baseAmount: integer('base_amount').default(20000).notNull(),
   discountAmount: integer('discount_amount').default(0).notNull(),
   finalAmount: integer('final_amount').notNull(),
   paymentStatus: paymentStatusEnum('payment_status').default('PENDING').notNull(),

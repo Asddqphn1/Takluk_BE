@@ -36,7 +36,7 @@ export const openapiSpec = {
     { name: 'Courses', description: 'Katalog Mata Kuliah & Cloudflare Stream Signed URL' },
     { name: 'Progress', description: 'Progres Tontonan, Royalti Jam Belajar Tutor, & Bookmark' },
     { name: 'Archives', description: 'Bank Latihan Soal Arsip UTS/UAS & Evaluasi Kuis' },
-    { name: 'Payments', description: 'Langganan Rp25.000/bln, Voucher Promo, Webhook & Polling QRIS Midtrans' },
+    { name: 'Payments', description: 'Langganan Rp20.000/bln, Voucher Promo, Webhook & Polling QRIS Midtrans' },
     { name: 'Admin', description: 'Laporan Royalti Tutor Sebaya & Manajemen Sistem' },
     { name: 'Panam Hub', description: 'Layanan Fisik Panam Academy Hub (O2O Study Space & Crash Course)' },
   ],
@@ -456,7 +456,7 @@ Endpoint aman untuk memutar video materi:
                 example: {
                   success: false,
                   error_code: 'PAYMENT_REQUIRED',
-                  message: 'Materi ini khusus untuk pelanggan Takluk. Yuk, langganan sekarang cuma Rp25.000/bulan!',
+                  message: 'Materi ini khusus untuk pelanggan Takluk. Yuk, langganan sekarang cuma Rp20.000/bulan!',
                 },
               },
             },
@@ -657,8 +657,8 @@ Endpoint aman untuk memutar video materi:
     '/api/payments/qris': {
       post: {
         tags: ['Payments'],
-        summary: 'Checkout langganan Rp25.000/bln & request Dynamic QRIS',
-        description: 'Memvalidasi kuota dan masa aktif kode voucher (misal: `PANAM10`, `UINSUSKA`), menghitung nominal akhir dari harga dasar Rp25.000 dalam tipe data `INTEGER`, menyimpan transaksi berstatus `PENDING` selama 15 menit, dan meminta pembuatan payload string Dynamic QRIS.',
+        summary: 'Checkout langganan Rp20.000/bln & request Dynamic QRIS',
+        description: 'Memvalidasi kuota dan masa aktif kode voucher (misal: `PANAM10`, `UINSUSKA`), menghitung nominal akhir dari harga dasar Rp20.000 dalam tipe data `INTEGER`, menyimpan transaksi berstatus `PENDING` selama 15 menit, dan meminta pembuatan payload string Dynamic QRIS.',
         security: [{ BearerAuth: [], DeviceIdAuth: [] }],
         requestBody: {
           required: false,
@@ -687,9 +687,9 @@ Endpoint aman untuk memutar video materi:
                       type: 'object',
                       properties: {
                         invoice_number: { type: 'string', example: 'INV-TKL-20261108-AB12C' },
-                        base_amount: { type: 'integer', example: 25000 },
+                        base_amount: { type: 'integer', example: 20000 },
                         discount_amount: { type: 'integer', example: 10000 },
-                        final_amount: { type: 'integer', example: 15000 },
+                        final_amount: { type: 'integer', example: 10000 },
                         voucher_code: { type: 'string', nullable: true, example: 'PANAM10' },
                         payment_status: { type: 'string', example: 'PENDING' },
                         qris_string: { type: 'string', example: '00020101021226580016ID.CO.MIDTRANS.WWW...' },

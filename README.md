@@ -13,7 +13,7 @@ Dibangun dengan arsitektur **Feature-First Modular Monolith** menggunakan perfor
 - **🔒 Signed HLS Video Stream (Bunny.net Stream):**
   Video disimpan secara aman di Bunny.net Stream tanpa mempublikasikan URL video asli. API menerbitkan token URL bertanda tangan kriptografis (*SHA-256 Token Authentication Signed HLS URL* `.m3u8` & *Embed Player URL*) dengan masa kedaluwarsa 2 jam khusus untuk pengguna berlangganan aktif (`is_free = false` dicek via `subscription_valid_until`).
 - **💳 Transaksi Keuangan ACID (Midtrans Dynamic QRIS):**
-  Integrasi pembayaran QRIS langganan Rp25.000/bulan dengan validasi kuota & diskon voucher promo (`PANAM10`, `UINSUSKA`). Pemrosesan webhook Midtrans tervalidasi tanda tangan SHA-512 dan dieksekusi secara atomik (`db.transaction`) untuk mencegah *double claim*.
+  Integrasi pembayaran QRIS langganan Rp20.000/bulan dengan validasi kuota & diskon voucher promo (`PANAM10`, `UINSUSKA`). Pemrosesan webhook Midtrans tervalidasi tanda tangan SHA-512 dan dieksekusi secara atomik (`db.transaction`) untuk mencegah *double claim*.
 - **📊 Poling Status & Riwayat Pembayaran:**
   Endpoint polling ringan untuk aplikasi mobile (Flutter) guna mengecek status transaksi seketika saat pembayaran QRIS berhasil.
 - **⏱️ Sinkronisasi Detik Tonton & Pool Royalti Tutor:**
@@ -247,7 +247,7 @@ Semua respons API mengikuti standar kontrak seragam:
 ### 6. Pembayaran QRIS & Langganan (`/api/payments`)
 | Method | Endpoint | Auth | Deskripsi |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/api/payments/qris` | JWT + Device | Checkout QRIS Midtrans Rp25.000 dengan validasi kuota voucher diskon |
+| `POST` | `/api/payments/qris` | JWT + Device | Checkout QRIS Midtrans Rp20.000 dengan validasi kuota voucher diskon |
 | `GET` | `/api/payments/history` | JWT + Device | Riwayat transaksi pembayaran langganan mahasiswa |
 | `GET` | `/api/payments/:invoice_number/status` | JWT + Device | Endpoint polling ringan aplikasi Flutter untuk status invoice |
 | `POST` | `/api/payments/webhook` | Publik | Webhook verifikasi signature SHA-512 Midtrans & perpanjang langganan 30 hari |
