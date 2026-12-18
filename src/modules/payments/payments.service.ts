@@ -6,7 +6,7 @@ import { env } from '../../config/env';
 import type { CreateQrisInput, MidtransWebhookPayload } from './payments.schema';
 
 export class PaymentService {
-  private readonly BASE_AMOUNT = 25000; // Harga langganan Takluk: Rp25.000 (INTEGER)
+  private readonly BASE_AMOUNT = 20000; // Harga langganan Takluk: Rp20.000 (INTEGER)
 
   /**
    * Membuat invoice transaksi langganan dan menghasilkan dynamic QRIS payload.

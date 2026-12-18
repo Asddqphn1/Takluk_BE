@@ -45,7 +45,7 @@ CREATE TABLE "transactions" (
 	"invoice_number" varchar(50) NOT NULL,
 	"user_id" uuid NOT NULL,
 	"voucher_code" varchar(30),
-	"base_amount" integer DEFAULT 25000 NOT NULL,
+	"base_amount" integer DEFAULT 20000 NOT NULL,
 	"discount_amount" integer DEFAULT 0 NOT NULL,
 	"final_amount" integer NOT NULL,
 	"payment_status" "payment_status_enum" DEFAULT 'PENDING' NOT NULL,

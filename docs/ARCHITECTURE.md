@@ -118,12 +118,12 @@ Bagian ini menjelaskan bagaimana Flutter, Backend Hono, Database, dan layanan pi
 
 ### 4.2 Flow Pembayaran Langganan (QRIS Otomatis)
 
-**Tujuan:** Mahasiswa bayar Rp49.000 (dikurangi voucher jika ada) dan akun langsung aktif detik itu juga tanpa perlu kirim bukti transfer manual ke admin.
+**Tujuan:** Mahasiswa bayar Rp20.000 (dikurangi voucher jika ada) dan akun langsung aktif detik itu juga tanpa perlu kirim bukti transfer manual ke admin.
 
 1. **Checkout:** Di Flutter, mahasiswa klik "Bayar dengan QRIS" (misal pakai kode voucher `PANAM10`). Flutter memanggil `POST /api/payments/qris` (`voucher_code`).
 
 2. **Validasi & Buat Invoice:**
-   - Backend mengecek kuota voucher `PANAM10` di PostgreSQL. Harga dipotong dari Rp49.000 menjadi Rp39.000.
+   - Backend mengecek kuota voucher `PANAM10` di PostgreSQL. Harga dipotong dari Rp20.000 menjadi Rp10.000.
 
    - Backend menyimpan data ke tabel `transactions` dengan status `PENDING`.
 

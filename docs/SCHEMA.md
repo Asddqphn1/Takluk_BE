@@ -11,7 +11,7 @@ Dokumen ini adalah acuan resmi struktur database **PostgreSQL (Supabase)** untuk
 2. **Primary Key (PK):** Seluruh tabel utama menggunakan `UUID v4` (`defaultRandom()`) agar ID tidak mudah ditebak (*anti-enumeration*) saat dikirim lewat API.
 3. **Timestamps:** Seluruh tabel wajib memiliki `created_at` dan (jika datanya bisa berubah) `updated_at` dengan tipe `TIMESTAMPTZ` (menyimpan zona waktu UTC/WIB secara akurat).
 4. **Uang & Durasi:**
-   * Nilai uang (harga, diskon, jumlah bayar) wajib disimpan dalam tipe **`INTEGER`** (Rupiah penuh tanpa desimal, contoh: `49000`). **Jangan pernah gunakan `FLOAT` untuk uang.**
+   * Nilai uang (harga, diskon, jumlah bayar) wajib disimpan dalam tipe **`INTEGER`** (Rupiah penuh tanpa desimal, contoh: `20000`). **Jangan pernah gunakan `FLOAT` untuk uang.**
    * Durasi waktu video disimpan dalam satuan **detik (`INTEGER`)**, contoh: 10 menit = `600`.
 5. **Larangan Hard-Delete pada Data Transaksional:** Tabel `users`, `videos`, dan `transactions` **dilarang dihapus permanen (`DELETE FROM`)** jika sudah memiliki riwayat transaksi atau jam tonton. Gunakan kolom `is_active = false` atau `deleted_at` (*Soft Delete*).
 
@@ -221,7 +221,7 @@ Menyimpan soal-soal UTS/UAS terdahulu untuk fitur **Latihan Soal Interaktif** di
 | `invoice_number` | `VARCHAR(50)` | `NOT NULL`, `UNIQUE` | Contoh: `'INV-TKL-20261108-001'` |
 | `user_id` | `UUID` | `NOT NULL`, `FK -> users(id) ON DELETE RESTRICT` | Pembeli |
 | `voucher_code` | `VARCHAR(30)` | `NULLABLE`, `FK -> vouchers(code) ON DELETE RESTRICT`| Kode voucher yang dipakai (jika ada) |
-| `base_amount` | `INTEGER` | `NOT NULL`, `DEFAULT 49000` | Harga normal (`49000`) |
+| `base_amount` | `INTEGER` | `NOT NULL`, `DEFAULT 20000` | Harga normal (`20000`) |
 | `discount_amount` | `INTEGER` | `NOT NULL`, `DEFAULT 0` | Nominal diskon |
 | `final_amount` | `INTEGER` | `NOT NULL`, `CHECK (final_amount >= 0)` | Nominal bersih yang ditagihkan ke QRIS |
 | `payment_status` | `payment_status_enum`| `NOT NULL`, `DEFAULT 'PENDING'` | `'PENDING'`, `'SUCCESS'`, `'FAILED'`, `'EXPIRED'` |
@@ -447,7 +447,7 @@ export const transactions = pgTable('transactions', {
   voucherCode: varchar('voucher_code', { length: 30 }).references(() => vouchers.code, {
     onDelete: 'restrict',
   }),
-  baseAmount: integer('base_amount').default(49000).notNull(),
+  baseAmount: integer('base_amount').default(20000).notNull(),
   discountAmount: integer('discount_amount').default(0).notNull(),
   finalAmount: integer('final_amount').notNull(),
   paymentStatus: paymentStatusEnum('payment_status').default('PENDING').notNull(),

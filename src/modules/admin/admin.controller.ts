@@ -6,8 +6,12 @@ import { db } from '../../db';
 import { courses, videos, videoChapters, tutors, users } from '../../db/schema';
 import { successResponse, errorResponse } from '../../utils/api-response';
 import { generateBunnySignedHlsUrl } from '../../utils/bunny';
+import usersRouter from './admin-users.controller';
+import mauRouter from './admin-mau.controller';
 
 const admin = new Hono();
+admin.route('/users', usersRouter);
+admin.route('/mau', mauRouter);
 
 // Pool Royalti Bulanan Takluk untuk Tutor Sebaya: Rp3.500.000
 const MONTHLY_ROYALTY_POOL = 3500000;
@@ -241,7 +245,7 @@ admin.get('/metadata-helpers', async (c) => {
       })
       .from(tutors)
       .innerJoin(users, eq(tutors.userId, users.id))
-      .where(eq(tutors.isActive, true));
+      .where(eq(users.isActive, true));
 
     return successResponse(
       c,

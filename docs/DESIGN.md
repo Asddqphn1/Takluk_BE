@@ -163,7 +163,7 @@ Durasi umum 200–450 ms. Easing/spring lembut, tanpa gerak memantul berlebihan.
 
 - Mata kuliah: Kalkulus, Statistika, Pemrograman (semester 1–4).
 - Jenis video: Bedah Soal UTS, Bedah Soal UAS, Materi. Durasi 5–10 menit. Satu video gratis per mata kuliah.
-- Harga: Rp49.000/bulan. Voucher dummy: `PANAM10` (−Rp10.000), `UINSUSKA` (−Rp5.000). OTP dummy: `123456`.
+- Harga: Rp20.000/bulan. Voucher dummy: `PANAM10` (−Rp10.000), `UINSUSKA` (−Rp5.000). OTP dummy: `123456`.
 - Kampus target: UNRI, UIN Suska, PCR, UIR (kawasan Panam, Pekanbaru).
 - Pengguna demo: Aisyah Putri • NIM 12250312345 • UIN Suska • Semester 3.
 
